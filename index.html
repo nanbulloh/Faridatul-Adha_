@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kamu Udah Selesai, Faridatul! 🌙</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Nunito:wght@400;600;700;800;900&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #1a1035;
+    --dusk: #2d1b5e;
+    --purple: #7c3aed;
+    --violet: #a78bfa;
+    --lavender: #ddd6fe;
+    --rose: #fb7185;
+    --gold: #fbbf24;
+    --peach: #fed7aa;
+    --cream: #fdf8f0;
+    --text: #f5f0ff;
+    --text-soft: #c4b5fd;
+    --text-dim: #7c6b9e;
+    --white: #ffffff;
+    --card-bg: rgba(255,255,255,0.06);
+    --card-border: rgba(167,139,250,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--night);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── STARFIELD ── */
+  #starfield {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    animation: twinkle ease-in-out infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.4); }
+  }
+
+  /* Gradient sky */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 0%, #4c1d9540 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 10%, #7c3aed25 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 100%, #fb718515 0%, transparent 60%),
+      linear-gradient(160deg, #0f0720 0%, #1a1035 40%, #160d2e 100%);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 200;
+    padding: 0.9rem 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(26,16,53,0.75);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  .nav-logo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: var(--violet);
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  /* Progress dots */
+  .nav-dots {
+    display: flex;
+    gap: 0.35rem;
+    align-items: center;
+  }
+
+  .nav-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: rgba(167,139,250,0.25);
+    transition: all 0.3s;
+  }
+
+  .nav-dot.active {
+    background: var(--violet);
+    width: 20px;
+    border-radius: 4px;
+  }
+
+  .nav-dot.visited {
+    background: rgba(167,139,250,0.5);
+  }
+
+  /* Music button */
+  .music-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(124,58,237,0.2);
+    border: 1px solid rgba(167,139,250,0.3);
+    border-radius: 999px;
+    padding: 0.3rem 0.85rem 0.3rem 0.55rem;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--violet);
+    transition: all 0.25s;
+    white-space: nowrap;
+  }
+
+  .music-btn:hover {
+    background: rgba(124,58,237,0.35);
+    border-color: var(--violet);
+  }
+
+  .music-btn.playing .music-icon { animation: spin-slow 3s linear infinite; display: inline-block; }
+
+  @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  .eq-bars { display: none; gap: 2px; align-items: flex-end; height: 12px; }
+  .music-btn.playing .eq-bars { display: flex; }
+  .music-btn.playing .music-label-stop { display: inline; }
+  .music-btn.playing .music-label-play { display: none; }
+  .music-btn:not(.playing) .music-label-stop { display: none; }
+  .music-btn:not(.playing) .music-label-play { display: inline; }
+
+  .eq-bar {
+    width: 2.5px; background: var(--violet); border-radius: 2px;
+    animation: eq 0.7s ease-in-out infinite alternate;
+  }
+  .eq-bar:nth-child(1) { height: 5px; animation-delay: 0s; }
+  .eq-bar:nth-child(2) { height: 10px; animation-delay: 0.12s; }
+  .eq-bar:nth-child(3) { height: 7px; animation-delay: 0.25s; }
+  .eq-bar:nth-child(4) { height: 12px; animation-delay: 0.08s; }
+
+  @keyframes eq { from { transform: scaleY(0.3); } to { transform: scaleY(1); } }
+
+  #yt-iframe {
+    position: fixed; top: -9999px; left: -9999px;
+    width: 1px; height: 1px; pointer-events: none;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    display: none;
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    padding: 6rem 1.5rem 8rem;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeUp 0.55s ease;
+  }
+
+  .section.active { display: flex; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── BOTTOM NAV ── */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 200;
+    padding: 1rem 2rem 1.6rem;
+    background: linear-gradient(to top, rgba(15,7,32,0.98) 60%, transparent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+  }
+
+  .btn-next {
+    padding: 0.85rem 2.2rem;
+    border-radius: 999px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border: none;
+    background: linear-gradient(135deg, #7c3aed, #db2777);
+    color: white;
+    box-shadow: 0 6px 24px rgba(124,58,237,0.45);
+    transition: all 0.25s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .btn-next:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(124,58,237,0.55);
+  }
+
+  .btn-back {
+    padding: 0.75rem 1.4rem;
+    border-radius: 999px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    background: rgba(255,255,255,0.05);
+    color: var(--text-soft);
+    border: 1px solid var(--card-border);
+    transition: all 0.25s;
+  }
+
+  .btn-back:hover {
+    background: rgba(167,139,250,0.12);
+    color: var(--violet);
+    border-color: var(--violet);
+  }
+
+  /* ── SECTION HEADERS ── */
+  .sec-badge {
+    display: inline-block;
+    background: rgba(124,58,237,0.18);
+    border: 1px solid rgba(167,139,250,0.3);
+    color: var(--violet);
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 0.35rem 1.1rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .sec-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+
+  .sec-title em { font-style: italic; color: var(--violet); }
+
+  .sec-sub {
+    text-align: center;
+    color: var(--text-soft);
+    font-size: 0.9rem;
+    margin-bottom: 2.5rem;
+    max-width: 480px;
+  }
+
+  /* ────────────────────────────
+     PAGE 0 — HERO
+  ──────────────────────────── */
+  .hero-wrap {
+    text-align: center;
+    max-width: 640px;
+    width: 100%;
+  }
+
+  .hero-moon {
+    font-size: 6rem;
+    display: block;
+    margin: 0 auto 1.5rem;
+    filter: drop-shadow(0 0 40px rgba(251,191,36,0.4));
+    animation: moonFloat 4s ease-in-out infinite;
+  }
+
+  @keyframes moonFloat {
+    0%,100% { transform: translateY(0) rotate(-5deg); }
+    50%      { transform: translateY(-14px) rotate(5deg); }
+  }
+
+  .hero-kicker {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+    opacity: 0.9;
+  }
+
+  .hero-h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 8vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .hero-h1 em { font-style: italic; color: var(--violet); }
+  .hero-h1 span { color: var(--rose); }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--text-soft);
+    line-height: 1.75;
+    max-width: 500px;
+    margin: 0 auto 2.2rem;
+  }
+
+  .hero-chips {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 1rem;
+  }
+
+  .hero-chip {
+    background: rgba(167,139,250,0.1);
+    border: 1px solid rgba(167,139,250,0.25);
+    color: var(--lavender);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+  }
+
+  /* ────────────────────────────
+     PAGE 1 — MINI GAME (Balloon)
+  ──────────────────────────── */
+  .game-wrap {
+    max-width: 440px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .game-info-bar {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 0.7rem 1.2rem;
+    border: 1px solid var(--card-border);
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: var(--text);
+  }
+
+  .game-info-bar span { display: flex; align-items: center; gap: 0.3rem; }
+
+  #balloon-stage {
+    width: 100%;
+    height: 340px;
+    background: linear-gradient(180deg, #0f0720 0%, #1a1035 60%, #2d1454 100%);
+    border-radius: 24px;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(167,139,250,0.1);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    touch-action: none;
+  }
+
+  /* stars inside stage */
+  #balloon-stage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, white 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 15%, white 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 80% 40%, white 0%, transparent 100%),
+      radial-gradient(1px 1px at 35% 60%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 70%, rgba(255,255,255,0.5) 0%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .balloon-el {
+    position: absolute;
+    font-size: 2rem;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.1s;
+    filter: drop-shadow(0 4px 12px rgba(167,139,250,0.4));
+    animation: sway 2s ease-in-out infinite;
+  }
+
+  @keyframes sway {
+    0%,100% { transform: rotate(-4deg); }
+    50%      { transform: rotate(4deg); }
+  }
+
+  .balloon-el.popped {
+    animation: pop 0.4s ease forwards;
+    pointer-events: none;
+  }
+
+  @keyframes pop {
+    0%   { transform: scale(1); opacity: 1; }
+    40%  { transform: scale(1.6); opacity: 0.8; }
+    100% { transform: scale(0); opacity: 0; }
+  }
+
+  .stage-msg {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-soft);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .game-msg {
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--text-soft);
+    font-weight: 700;
+    min-height: 1.3rem;
+  }
+
+  .game-result {
+    background: var(--card-bg);
+    border: 1px solid rgba(167,139,250,0.3);
+    border-radius: 20px;
+    padding: 1.5rem;
+    text-align: center;
+    width: 100%;
+    display: none;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.3);
+  }
+
+  .game-result.show { display: block; animation: fadeUp 0.4s ease; }
+  .game-result h3 { font-size: 1.15rem; margin-bottom: 0.5rem; color: var(--text); }
+  .game-result p  { color: var(--text-soft); font-size: 0.86rem; margin-bottom: 1rem; line-height: 1.65; }
+
+  .btn-game {
+    padding: 0.65rem 1.8rem;
+    border-radius: 999px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border: none;
+    background: linear-gradient(135deg, #7c3aed, #db2777);
+    color: white;
+    box-shadow: 0 4px 16px rgba(124,58,237,0.4);
+    transition: all 0.2s;
+  }
+  .btn-game:hover { transform: translateY(-2px); }
+
+  /* ────────────────────────────
+     PAGE 2 — LEGA & BANGGA
+  ──────────────────────────── */
+  .pride-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    max-width: 520px;
+    width: 100%;
+  }
+
+  .pride-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 1.4rem 1.1rem;
+    text-align: center;
+    transition: all 0.25s;
+  }
+
+  .pride-card:hover {
+    border-color: var(--violet);
+    background: rgba(124,58,237,0.1);
+    transform: translateY(-4px);
+  }
+
+  .pride-card .pc-em { font-size: 2.2rem; margin-bottom: 0.6rem; display: block; }
+  .pride-card h4 { font-size: 0.92rem; font-weight: 800; margin-bottom: 0.3rem; color: var(--text); }
+  .pride-card p  { font-size: 0.78rem; color: var(--text-soft); line-height: 1.55; }
+
+  .pride-card.wide {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-align: left;
+  }
+  .pride-card.wide .pc-em { margin-bottom: 0; font-size: 2.5rem; }
+
+  /* ────────────────────────────
+     PAGE 3 — NUNGGU HASIL
+  ──────────────────────────── */
+  .wait-wrap {
+    max-width: 560px;
+    width: 100%;
+  }
+
+  .wait-main {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 2rem 1.8rem;
+    text-align: center;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+  }
+
+  .wait-main .wm-em { font-size: 4rem; margin-bottom: 0.8rem; display: block; animation: moonFloat 3s ease-in-out infinite; }
+
+  .wait-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 3vw, 1.45rem);
+    color: var(--text);
+    line-height: 1.6;
+    margin-bottom: 0.8rem;
+  }
+
+  .wait-attr { font-size: 0.82rem; color: var(--text-soft); font-weight: 700; }
+
+  .wait-tips {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .wait-tip {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 1rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    transition: all 0.2s;
+  }
+
+  .wait-tip:hover { border-color: var(--violet); transform: translateX(5px); }
+  .wait-tip .wt-em { font-size: 1.6rem; }
+  .wait-tip h5 { font-size: 0.88rem; font-weight: 800; margin-bottom: 0.15rem; color: var(--text); }
+  .wait-tip p  { font-size: 0.78rem; color: var(--text-soft); line-height: 1.5; }
+
+  /* ────────────────────────────
+     PAGE 4 — AFIRMASI
+  ──────────────────────────── */
+  .aff-wrap {
+    max-width: 560px;
+    width: 100%;
+  }
+
+  .aff-display {
+    background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(219,39,119,0.1));
+    border: 1px solid rgba(167,139,250,0.3);
+    border-radius: 28px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 32px rgba(124,58,237,0.15);
+  }
+
+  .aff-emoji { font-size: 2.8rem; margin-bottom: 0.8rem; }
+
+  .aff-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    color: var(--text);
+    line-height: 1.55;
+    transition: opacity 0.3s;
+  }
+
+  .aff-btns {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .btn-aff {
+    padding: 0.7rem 1.8rem;
+    border-radius: 999px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid var(--card-border);
+  }
+
+  .btn-aff-primary {
+    background: linear-gradient(135deg, #7c3aed, #db2777);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 16px rgba(124,58,237,0.35);
+  }
+
+  .btn-aff-primary:hover { transform: translateY(-2px); }
+
+  .btn-aff-outline {
+    background: var(--card-bg);
+    color: var(--violet);
+  }
+
+  .btn-aff-outline:hover { background: rgba(124,58,237,0.15); border-color: var(--violet); }
+
+  .mood-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.7rem;
+  }
+
+  .mood-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 0.9rem 0.5rem;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .mood-btn:hover, .mood-btn.sel {
+    border-color: var(--violet);
+    background: rgba(124,58,237,0.12);
+    transform: scale(1.04);
+  }
+
+  .mood-btn .me { font-size: 1.6rem; display: block; margin-bottom: 0.25rem; }
+  .mood-btn .ml { font-size: 0.72rem; font-weight: 700; color: var(--text-soft); }
+
+  /* ────────────────────────────
+     PAGE 5 — DOA
+  ──────────────────────────── */
+  .doa-card {
+    max-width: 540px;
+    width: 100%;
+    background: linear-gradient(135deg, rgba(124,58,237,0.12), rgba(219,39,119,0.08));
+    border: 1px solid rgba(167,139,250,0.3);
+    border-radius: 32px;
+    padding: 3rem 2.5rem;
+    text-align: center;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.3), 0 0 80px rgba(124,58,237,0.1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .doa-card::before {
+    content: '🌙';
+    position: absolute;
+    font-size: 8rem;
+    top: -20px; right: -20px;
+    opacity: 0.04;
+    transform: rotate(20deg);
+  }
+
+  .doa-card::after {
+    content: '⭐';
+    position: absolute;
+    font-size: 6rem;
+    bottom: -15px; left: -15px;
+    opacity: 0.05;
+    transform: rotate(-15deg);
+  }
+
+  .doa-icon { font-size: 5rem; display: block; margin-bottom: 0.8rem; animation: moonFloat 3s ease-in-out infinite; }
+
+  .confetti {
+    display: flex;
+    gap: 0.4rem;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .doa-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    color: var(--text);
+    line-height: 1.3;
+    margin-bottom: 1rem;
+  }
+
+  .doa-title .name { color: var(--violet); }
+
+  .doa-body {
+    font-size: 0.95rem;
+    color: var(--text-soft);
+    line-height: 1.85;
+    margin-bottom: 1.5rem;
+  }
+
+  .doa-tags {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .doa-tag {
+    background: rgba(167,139,250,0.1);
+    border: 1px solid rgba(167,139,250,0.25);
+    color: var(--lavender);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+  }
+
+  .btn-restart {
+    padding: 0.7rem 1.8rem;
+    border-radius: 999px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.88rem;
+    cursor: pointer;
+    background: rgba(167,139,250,0.1);
+    color: var(--violet);
+    border: 1px solid rgba(167,139,250,0.3);
+    transition: all 0.25s;
+    margin-top: 0.5rem;
+  }
+
+  .btn-restart:hover {
+    background: rgba(124,58,237,0.2);
+    border-color: var(--violet);
+    transform: translateY(-2px);
+  }
+
+  .sec-footer {
+    text-align: center;
+    padding: 2rem 1rem 0.5rem;
+    color: var(--text-dim);
+    font-size: 0.78rem;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 480px) {
+    .pride-grid { grid-template-columns: 1fr; }
+    .pride-card.wide { flex-direction: column; text-align: center; }
+    .mood-grid { grid-template-columns: repeat(2, 1fr); }
+    .doa-card { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Starfield -->
+<div id="starfield"></div>
+<script>
+  const sf = document.getElementById('starfield');
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const sz = 0.8 + Math.random() * 1.8;
+    s.style.cssText = `
+      width:${sz}px; height:${sz}px;
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      animation-duration:${2+Math.random()*4}s;
+      animation-delay:${Math.random()*4}s;
+    `;
+    sf.appendChild(s);
+  }
+</script>
+
+<!-- Hidden YT iframe -->
+<iframe id="yt-iframe"
+  src="https://www.youtube.com/embed/s4tF5YEr3v8?enablejsapi=1&loop=1&playlist=s4tF5YEr3v8&controls=0&autoplay=0"
+  allow="autoplay" frameborder="0">
+</iframe>
+
+<!-- NAVBAR -->
+<nav>
+  <button class="nav-logo" onclick="goToPage(0)">🌙 Rida</button>
+  <div class="nav-right">
+    <button class="music-btn" id="music-btn" onclick="toggleMusic()">
+      <span class="music-icon">🎵</span>
+      <div class="eq-bars">
+        <div class="eq-bar"></div><div class="eq-bar"></div>
+        <div class="eq-bar"></div><div class="eq-bar"></div>
+      </div>
+      <span class="music-label">
+        <span class="music-label-play">Putar Musik</span>
+        <span class="music-label-stop">Musik On</span>
+      </span>
+    </button>
+    <div class="nav-dots" id="nav-dots"></div>
+  </div>
+</nav>
+
+<!-- ══ PAGE 0 — HERO ══ -->
+<section class="section active" id="page-0">
+  <div class="hero-wrap">
+    <span class="hero-moon">🌙</span>
+    <p class="hero-kicker">Untuk kamu yang baru saja selesai berjuang~</p>
+    <h1 class="hero-h1">
+      Kamu <em>udah</em> selesai,<br>
+      <span>Faridatul Adha</span> 🌸
+    </h1>
+    <p class="hero-desc">
+      Soal terakhir udah dijawab. Sekarang waktunya nafas sejenak — kamu sudah melakukan bagianmu dengan sepenuh hati Rid🤍
+    </p>
+    <div class="hero-chips">
+      <span class="hero-chip">🎈 Lempar Doa</span>
+      <span class="hero-chip">🌟 Rasa Lega</span>
+      <span class="hero-chip">⏳ Nunggu Hasil</span>
+      <span class="hero-chip">💜 Afirmasi</span>
+      <span class="hero-chip">🌙 Doa</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PAGE 1 — MINI GAME (Lempar Doa ke Langit) ══ -->
+<section class="section" id="page-1">
+  <div class="sec-badge">🎮 Mini Game</div>
+  <h2 class="sec-title">Lempar <em>Doa</em> ke Langit</h2>
+  <p class="sec-sub">Tap doamu supaya harapan terbang ke langit</p>
+
+  <div class="game-wrap">
+    <div class="game-info-bar">
+      <span>🎈 Terbang: <strong id="g-sent">0</strong></span>
+      <span>💫 Tersisa: <strong id="g-left">10</strong></span>
+      <span>✨ Combo: <strong id="g-combo">x1</strong></span>
+    </div>
+
+    <div id="balloon-stage">
+      <span class="stage-msg" id="stage-msg">Tap balon untuk mulai 🌙</span>
+    </div>
+
+    <p class="game-msg" id="game-msg">Setiap doamu didengar 🤍</p>
+
+    <div class="game-result" id="game-result">
+      <h3 id="result-title">🎉</h3>
+      <p id="result-msg"></p>
+      <button class="btn-game" onclick="initBalloons()">🎈 Kirim Lagi</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PAGE 2 — LEGA & BANGGA ══ -->
+<section class="section" id="page-2">
+  <div class="sec-badge">🌟 Apresiasi</div>
+  <h2 class="sec-title">Kamu <em>boleh</em> bangga Rid</h2>
+  <p class="sec-sub">Ini bukan hal kecil. Ini bukan sesuatu yang semua orang bisa lalui. 🌙</p>
+
+  <div class="pride-grid">
+    <div class="pride-card">
+      <span class="pc-em">😮‍💨</span>
+      <h4>Lega itu valid</h4>
+      <p>Rasa lega yang kamu rasakan sekarang itu nyata dan sangat pantas kamu rasakan Rid.</p>
+    </div>
+    <div class="pride-card">
+      <span class="pc-em">💪</span>
+      <h4>Udah berjuang keras</h4>
+      <p>Kamu nggak bisa bayangin betapa kuat e kamu sampe ini semua berlalu.</p>
+    </div>
+    <div class="pride-card">
+      <span class="pc-em">📚</span>
+      <h4>Buku-buku saksinya</h4>
+      <p>Semua halaman yang kamu baca, semua soal yang kamu kerjain — itu semua bukti perjuangan.</p>
+    </div>
+    <div class="pride-card">
+      <span class="pc-em">🌙</span>
+      <h4>Malam-malam berharga</h4>
+      <p>Malam yang kamu korbankan untuk belajar adalah investasi terbaik seng pernah kamu buat.</p>
+    </div>
+    <div class="pride-card wide">
+      <span class="pc-em">🌸</span>
+      <div>
+        <h4>Yang paling penting...</h4>
+        <p>Apapun hasilnya nanti — kamu sudah membuktikan pada dirimu sendiri bahwa kamu bisa berjuang. Itu milikmu Rid Dan itu ngga bakal pernah bisa diambil siapapun. 💜</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PAGE 3 — NUNGGU HASIL ══ -->
+<section class="section" id="page-3">
+  <div class="sec-badge">⏳ Masa Penantian</div>
+  <h2 class="sec-title">Nunggu itu<br><em>berat</em>, tapi kuat</h2>
+  <p class="sec-sub">Hasil belum keluar, dan itu wajar bikin deg-degan. Ini buat menemanimu 🌙</p>
+
+  <div class="wait-wrap">
+    <div class="wait-main">
+      <span class="wm-em">🌌</span>
+      <p class="wait-quote">"Sesungguhnya setelah kesulitan ada kemudahan — dan aku yakin Rid itu janji yang ngga bakal meleset."</p>
+      <p class="wait-attr">— QS. Al-Insyirah: 6 🌙</p>
+    </div>
+
+    <div class="wait-tips">
+      <div class="wait-tip">
+        <span class="wt-em">🛌</span>
+        <div>
+          <h5>Istirahat yang layak</h5>
+          <p>Tubuhmu sudah kerja keras. Sekarang saatnya recharge — tidur cukup, makan enak, keluar bentar.</p>
+        </div>
+      </div>
+      <div class="wait-tip">
+        <span class="wt-em">🎨</span>
+        <div>
+          <h5>Lakukan hal yang kamu suka</h5>
+          <p>Film, jalan-jalan, masak, dengerin lagu — hadiahi dirimu dengan waktu yang menyenangkan!</p>
+        </div>
+      </div>
+      <div class="wait-tip">
+        <span class="wt-em">🤍</span>
+        <div>
+          <h5>Serahkan sisanya</h5>
+          <p>Bagianmu sudah selesai. Sekarang tinggal berdoa dan percaya — semesta sedang bekerja untukmu.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PAGE 4 — AFIRMASI ══ -->
+<section class="section" id="page-4">
+  <div class="sec-badge">💜 Afirmasi</div>
+  <h2 class="sec-title">Kata-kata<br><em>untukmu</em></h2>
+  <p class="sec-sub">Tap untuk afirmasi baru, atau pilih moodmu sekarang 🌙</p>
+
+  <div class="aff-wrap">
+    <div class="aff-display">
+      <span class="aff-emoji" id="aff-emoji">🌙</span>
+      <p class="aff-text" id="aff-text">Kamu sudah menyelesaikan sesuatu yang tidak semua orang berani mulai. Itu luar biasa, Rid.</p>
+    </div>
+
+    <div class="aff-btns">
+      <button class="btn-aff btn-aff-primary" onclick="newAff()">✨ Afirmasi Baru</button>
+      <button class="btn-aff btn-aff-outline" onclick="copyAff()">📋 Salin</button>
+    </div>
+
+    <div class="mood-grid">
+      <button class="mood-btn" onclick="moodAff('lega', this)">
+        <span class="me">😮‍💨</span><span class="ml">Lega banget</span>
+      </button>
+      <button class="mood-btn" onclick="moodAff('nervous', this)">
+        <span class="me">😰</span><span class="ml">Deg-degan</span>
+      </button>
+      <button class="mood-btn" onclick="moodAff('bangga', this)">
+        <span class="me">🌟</span><span class="ml">Bangga</span>
+      </button>
+      <button class="mood-btn" onclick="moodAff('capek', this)">
+        <span class="me">😴</span><span class="ml">Kecapekan</span>
+      </button>
+      <button class="mood-btn" onclick="moodAff('hopeful', this)">
+        <span class="me">🌸</span><span class="ml">Hopeful</span>
+      </button>
+      <button class="mood-btn" onclick="moodAff('pasrah', this)">
+        <span class="me">🤲</span><span class="ml">Pasrah ikhlas</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PAGE 5 — DOA ══ -->
+<section class="section" id="page-5">
+  <div class="doa-card">
+    <span class="doa-icon">🌙</span>
+    <div class="confetti">🎉 ⭐ 🌸 💜 ✨ 🎓 🌟 🎈</div>
+    <h2 class="doa-title">
+      Semoga jalanmu<br>dipenuhi cahaya,<br>
+      <span class="name">Faridatul Adha</span> 🌸
+    </h2>
+    <p class="doa-body">
+      Kamu sudah memberikan yang terbaik. Setiap detik perjuanganmu tercatat oleh langit, oleh semesta, dan oleh orang-orang yang menyayangimu. 🤍
+      <br><br>
+      Sekarang waktunya menyerahkan sisa perjalanan kepada Yang Maha Tahu. Apapun yang datang — kamu siap. Karena kamu sudah membuktikan bahwa kamu kuat.
+      <br><br>
+      <strong style="color: var(--violet);">Semoga UI jadi rumahmu, Rida. 🎓🌙</strong>
+    </p>
+    <div class="doa-tags">
+      <span class="doa-tag">🌸 Faridatul Adha</span>
+      <span class="doa-tag">🎓 Calon Mahasiswi UI</span>
+      <span class="doa-tag">💜 Pasca UTBK 2026</span>
+      <span class="doa-tag">🌙 Semoga yang terbaik</span>
+    </div>
+    <button class="btn-restart" onclick="goToPage(0)">🔁 Ulang dari Awal</button>
+  </div>
+  <div class="sec-footer">Made with 💜 · Tetap kuat, Faridatul Adha 🌙</div>
+</section>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav" id="bottom-nav">
+  <button class="btn-back" id="btn-back" onclick="prevPage()" style="display:none;">← Kembali</button>
+  <button class="btn-next" id="btn-next" onclick="nextPage()">Mulai 🌙</button>
+</div>
+
+<script>
+  // ── MUSIC ──
+  let player = null, isPlaying = false, ytReady = false;
+  const ytScript = document.createElement('script');
+  ytScript.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(ytScript);
+
+  window.onYouTubeIframeAPIReady = function() {
+    player = new YT.Player('yt-iframe', {
+      events: {
+        onReady: () => { ytReady = true; },
+        onStateChange: (e) => {
+          if (e.data === YT.PlayerState.ENDED) { player.seekTo(0); player.playVideo(); }
+        }
+      }
+    });
+  };
+
+  function toggleMusic() {
+    if (!ytReady || !player) return;
+    const btn = document.getElementById('music-btn');
+    if (isPlaying) { player.pauseVideo(); btn.classList.remove('playing'); }
+    else { player.playVideo(); player.setVolume(55); btn.classList.add('playing'); }
+    isPlaying = !isPlaying;
+  }
+
+  // ── NAVIGATION ──
+  const pageLabels = [
+    'Lanjutin ke Sini 👉',   // page-0 → game
+    'Rasa Lega & Bangga →',  // page-1 → lega
+    'Nunggu Hasil →',         // page-2 → nunggu
+    'Afirmasi Untukmu →',     // page-3 → afirmasi
+    'Doa Untukmu 🙏',         // page-4 → doa
+    null                      // page-5 (doa) — terakhir
+  ];
+
+  const pageCount = 6;
+  let currentPage = 0;
+
+  const navDotsEl = document.getElementById('nav-dots');
+  for (let i = 0; i < pageCount; i++) {
+    const d = document.createElement('span');
+    d.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    navDotsEl.appendChild(d);
+  }
+
+  function goToPage(n) {
+    document.getElementById('page-' + currentPage).classList.remove('active');
+    navDotsEl.children[currentPage].classList.remove('active');
+    if (currentPage < n) navDotsEl.children[currentPage].classList.add('visited');
+    currentPage = n;
+    document.getElementById('page-' + currentPage).classList.add('active');
+    navDotsEl.children[currentPage].classList.remove('visited');
+    navDotsEl.children[currentPage].classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    updateNav();
+  }
+
+  function nextPage() { if (currentPage < pageCount - 1) goToPage(currentPage + 1); }
+  function prevPage() { if (currentPage > 0) goToPage(currentPage - 1); }
+
+  function updateNav() {
+    const btnNext = document.getElementById('btn-next');
+    const btnBack = document.getElementById('btn-back');
+    const bottomNav = document.getElementById('bottom-nav');
+    if (currentPage === pageCount - 1) { bottomNav.style.display = 'none'; return; }
+    bottomNav.style.display = 'flex';
+    btnBack.style.display = currentPage > 0 ? 'inline-flex' : 'none';
+    btnNext.textContent = pageLabels[currentPage];
+  }
+
+  // ── BALLOON GAME ──
+  const BALLOON_PRAYERS = [
+    { em: '🎈', prayer: 'Ya Allah, mudahkan jalannya' },
+    { em: '🎀', prayer: 'Semoga diterima di UI 🎓' },
+    { em: '🌸', prayer: 'Berkahi usahanya yang keras' },
+    { em: '💜', prayer: 'Lindungi dan sayangi dia' },
+    { em: '⭐', prayer: 'Jadikan dia bintang terbaik' },
+    { em: '🌙', prayer: 'Terangi jalannya selalu' },
+    { em: '✨', prayer: 'Semoga sukses dunia akhirat' },
+    { em: '🕊️', prayer: 'Beri ketenangan hatinya' },
+    { em: '🌟', prayer: 'Impiannya jadi kenyataan' },
+    { em: '💫', prayer: 'Semesta mendukungnya' },
+  ];
+
+  let balloons = [];
+  let bSent = 0, bLeft = 10, bCombo = 0, bGameDone = false;
+  let comboTimeout = null;
+  let spawnInterval = null;
+
+  function initBalloons() {
+    balloons = [];
+    bSent = 0; bLeft = 10; bCombo = 0; bGameDone = false;
+    document.getElementById('g-sent').textContent = 0;
+    document.getElementById('g-left').textContent = 10;
+    document.getElementById('g-combo').textContent = 'x1';
+    document.getElementById('game-msg').textContent = 'Setiap doamu didengar 🤍';
+    document.getElementById('game-result').classList.remove('show');
+    document.getElementById('stage-msg').textContent = '';
+
+    const stage = document.getElementById('balloon-stage');
+    stage.innerHTML = `<span class="stage-msg" id="stage-msg"></span>`;
+
+    clearInterval(spawnInterval);
+    spawnInterval = setInterval(spawnBalloon, 1200);
+    spawnBalloon(); // immediate first
+  }
+
+  function spawnBalloon() {
+    if (bGameDone) return;
+    const stage = document.getElementById('balloon-stage');
+    const data = BALLOON_PRAYERS[Math.floor(Math.random() * BALLOON_PRAYERS.length)];
+    const el = document.createElement('div');
+    el.className = 'balloon-el';
+    el.textContent = data.em;
+    el.title = data.prayer;
+
+    const stageW = stage.clientWidth || 340;
+    const x = 20 + Math.random() * (stageW - 60);
+    const y = 50 + Math.random() * 200;
+    el.style.left = x + 'px';
+    el.style.top  = y + 'px';
+
+    el.addEventListener('click', () => tapBalloon(el, data));
+    el.addEventListener('touchstart', (e) => { e.preventDefault(); tapBalloon(el, data); }, { passive: false });
+
+    stage.appendChild(el);
+    balloons.push(el);
+
+    // auto float up after a while if not tapped
+    setTimeout(() => {
+      if (el.parentNode && !el.classList.contains('popped')) {
+        el.style.transition = 'top 3s ease, opacity 2s ease';
+        el.style.top = '-60px';
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 3000);
+      }
+    }, 4000);
+  }
+
+  function tapBalloon(el, data) {
+    if (el.classList.contains('popped') || bGameDone) return;
+    el.classList.add('popped');
+
+    bSent++;
+    bLeft = Math.max(0, 10 - bSent);
+    bCombo = Math.min(bCombo + 1, 5);
+    clearTimeout(comboTimeout);
+    comboTimeout = setTimeout(() => { bCombo = 0; }, 1500);
+
+    document.getElementById('g-sent').textContent = bSent;
+    document.getElementById('g-left').textContent = bLeft;
+    document.getElementById('g-combo').textContent = 'x' + (bCombo || 1);
+    document.getElementById('game-msg').textContent = data.prayer + ' 🌙';
+
+    // sparkle
+    showSparkle(el);
+
+    setTimeout(() => el.remove(), 500);
+
+    if (bSent >= 10) finishBalloons();
+  }
+
+  function showSparkle(el) {
+    const stage = document.getElementById('balloon-stage');
+    const rect  = stage.getBoundingClientRect();
+    const eRect = el.getBoundingClientRect();
+    const cx = eRect.left - rect.left + eRect.width / 2;
+    const cy = eRect.top  - rect.top  + eRect.height / 2;
+
+    for (let i = 0; i < 6; i++) {
+      const sp = document.createElement('span');
+      sp.textContent = ['✨','⭐','💫','🌟'][Math.floor(Math.random()*4)];
+      sp.style.cssText = `
+        position:absolute; left:${cx}px; top:${cy}px;
+        font-size:1rem; pointer-events:none;
+        animation: sparkle 0.7s ease forwards;
+        --dx:${(Math.random()-0.5)*80}px;
+        --dy:${-30 - Math.random()*50}px;
+      `;
+      stage.appendChild(sp);
+      setTimeout(() => sp.remove(), 700);
+    }
+  }
+
+  // Add sparkle keyframe dynamically
+  const sparkleStyle = document.createElement('style');
+  sparkleStyle.textContent = `
+    @keyframes sparkle {
+      0%   { transform: translate(0,0) scale(1); opacity:1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(0.3); opacity:0; }
+    }
+  `;
+  document.head.appendChild(sparkleStyle);
+
+  function finishBalloons() {
+    bGameDone = true;
+    clearInterval(spawnInterval);
+
+    let title = '', msg = '';
+    if (bCombo >= 4)    { title = '🔥 Combo Doa!'; msg = 'Doamu mengalir deras banget ke langit — combo x' + bCombo + '! Semesta pasti dengar semuanya, Rid 🌙'; }
+    else if (bSent === 10) { title = '🎈 Semua Doa Terkirim!'; msg = '10 balon doa sudah terbang ke langit. Percayakan semuanya — yang di atas lebih tahu yang terbaik untukmu. 💜'; }
+    else                { title = '🌸 Doa Sudah Dikirim!'; msg = 'Setiap doa yang kamu kirim hari ini bermakna. Langit selalu mendengar, Faridatul 🤍'; }
+
+    document.getElementById('result-title').textContent = title;
+    document.getElementById('result-msg').textContent   = msg;
+    document.getElementById('game-result').classList.add('show');
+    document.getElementById('game-msg').textContent = '';
+  }
+
+  // ── AFFIRMATIONS ──
+  const affs = [
+    { e:'🌙', t:'Kamu sudah menyelesaikan sesuatu yang tidak semua orang berani mulai. Itu luar biasa, Rid.' },
+    { e:'💜', t:'Perjuanganmu tidak akan pernah sia-sia — setiap usaha punya balasannya sendiri.' },
+    { e:'⭐', t:'Kamu lebih kuat dari yang kamu kira, dan lebih siap dari yang kamu bayangkan.' },
+    { e:'🌸', t:'Apapun hasilnya, kamu sudah menjadi versi terbaikmu saat menghadapi ini.' },
+    { e:'🎓', t:'UI atau manapun tempatmu — kamu akan bersinar di sana karena itu ada di dalam dirimu.' },
+    { e:'✨', t:'Langit mencatat setiap malam yang kamu korbankan. Percayai balasannya.' },
+    { e:'🤍', t:'Boleh lega. Boleh deg-degan. Semua perasaanmu valid — kamu manusia luar biasa.' },
+    { e:'🌟', t:'Setelah semua ini, kamu bukan lagi orang yang sama. Kamu sudah tumbuh.' },
+  ];
+
+  const moodAffs = {
+    lega:    [{ e:'😮‍💨', t:'Lega itu pantas! Kamu sudah berjuang luar biasa keras. Sekarang waktunya benar-benar bernapas.' }],
+    nervous: [{ e:'🌙', t:'Rasa deg-degan itu tanda kamu peduli — dan itu indah. Serahkan sisanya, Rid. Kamu sudah melakukan bagianmu.' }],
+    bangga:  [{ e:'🌟', t:'Rasa bangga itu valid dan layak! Tidak semua orang bisa sampai di titik yang kamu capai hari ini.' }],
+    capek:   [{ e:'🛌', t:'Kamu boleh capek — kamu memang sudah bekerja keras luar biasa. Istirahat sekarang adalah hakmu.' }],
+    hopeful: [{ e:'🌸', t:'Harapan itu energi yang indah. Pertahankan itu — semesta suka dengan jiwa yang hopeful sepertimu.' }],
+    pasrah:  [{ e:'🤲', t:'Pasrah bukan menyerah — pasrah adalah kepercayaan tertinggi pada Yang Maha Kuasa. Itu kekuatan, Rid.' }],
+  };
+
+  let currentAff = affs[0];
+
+  function setAff(a) {
+    document.getElementById('aff-emoji').textContent = a.e;
+    const el = document.getElementById('aff-text');
+    el.style.opacity = 0;
+    setTimeout(() => { el.textContent = a.t; el.style.opacity = 1; el.style.transition = 'opacity 0.35s'; }, 150);
+    currentAff = a;
+  }
+
+  function newAff() {
+    setAff(affs[Math.floor(Math.random() * affs.length)]);
+    document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('sel'));
+  }
+
+  function moodAff(mood, btn) {
+    document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('sel'));
+    btn.classList.add('sel');
+    const list = moodAffs[mood];
+    setAff(list[Math.floor(Math.random() * list.length)]);
+  }
+
+  function copyAff() {
+    navigator.clipboard?.writeText(currentAff.t).then(() => {
+      const btn = event.target;
+      const orig = btn.textContent;
+      btn.textContent = '✅ Tersalin!';
+      setTimeout(() => btn.textContent = orig, 1500);
+    });
+  }
+
+  // Init game on page load
+  initBalloons();
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
